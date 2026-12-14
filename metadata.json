@@ -1,0 +1,6 @@
+{
+  "name": "Wangan Cel-Drift",
+  "description": "An anime cel-shaded midnight Tokyo expressway drift racing game with wet neon reflections, stylized tire smoke, and arcade drift physics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

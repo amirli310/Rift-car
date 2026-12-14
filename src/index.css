@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #070a14;
+    color: #f8fafc;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: "Chakra Petch", sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes speedline-jitter {
+  0% {
+    transform: scale(1.0) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.03) rotate(0.4deg);
+  }
+  100% {
+    transform: scale(1.0) rotate(-0.3deg);
+  }
+}
+
+.speedlines-active {
+  animation: speedline-jitter 0.14s steps(2, end) infinite;
+}
+
+@keyframes anime-callout-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.86) skewX(-8deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04) skewX(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) skewX(-8deg);
+  }
+}
+
+.anime-callout-pop {
+  animation: anime-callout-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes edge-streak-shimmer {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.edge-vignette-streaks {
+  animation: edge-streak-shimmer 0.28s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speedlines-active,
+  .anime-callout-pop,
+  .edge-vignette-streaks {
+    animation: none !important;
+  }
+}
+
