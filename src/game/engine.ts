@@ -219,6 +219,7 @@ export class DriftGameEngine {
   private nitro = 100;
   private isBoosting = false;
   private wasBoosting = false;
+  private prevThrottle = false;
   private prevGear = 3;
   private brakeHeat = 0;
   private backfireTimer = 0;
@@ -1409,7 +1410,12 @@ export class DriftGameEngine {
     }
     if ((this.isBoosting && !this.wasBoosting) || (gearIdx > this.prevGear && throttle && fwdSpeed > 18)) {
       this.backfireTimer = 0.16;
+      this.audio.playBackfire();
     }
+    if (this.prevThrottle && !throttle && (this.currentRpmRatio > 0.58 || this.wasBoosting)) {
+      this.audio.playBlowOff(this.wasBoosting ? 1.4 : 1.0);
+    }
+    this.prevThrottle = !!throttle;
     if (this.isBoosting && !this.wasBoosting && this.particles && this.heroCar) {
       this.heroCar.root.updateMatrixWorld();
       _vec3A.set(0, 0.35, 2.25).applyMatrix4(this.heroCar.root.matrixWorld);
@@ -1675,7 +1681,7 @@ export class DriftGameEngine {
             isDrifting ? 'magenta' : 'cyan',
             1.4
           );
-          this.audio.playChime('bank');
+          this.audio.playCheckpoint();
           freeRoamWorld.advanceCheckpoint(this.cityX, this.cityZ);
         }
 
@@ -1683,7 +1689,11 @@ export class DriftGameEngine {
           this.driftGraceTimer = 0.75;
           const rate = (absDrift * 155 + this.speedMs * 2.5) * dt;
           this.activeDriftPoints += rate;
+          const prevCombo = this.combo;
           this.combo = Math.min(5, 1 + Math.floor(this.activeDriftPoints / 420));
+          if (this.combo > prevCombo) {
+            this.audio.playComboUp(this.combo);
+          }
           this.nitro = Math.min(100, this.nitro + absDrift * 14 * nitroGainMult * dt);
         } else if (this.activeDriftPoints > 0) {
           this.driftGraceTimer -= dt;
@@ -1810,7 +1820,7 @@ export class DriftGameEngine {
           this.addScore(bonus);
           this.nitro = Math.min(100, this.nitro + 20);
           this.triggerBanner(`ETC ${kmh} KM/H +${bonus}`, 'cyan', 1.3);
-          this.audio.playChime('nearmiss');
+          this.audio.playEtcToll();
         }
 
         if (dzInfo.active && dzInfo.zoneId !== this.activeZoneId) {
@@ -1836,7 +1846,11 @@ export class DriftGameEngine {
           const rate = (absDrift * 145 + this.speedMs * 2.4) * zoneMult * modeMult * dt;
           this.activeDriftPoints += rate;
           if (dzInfo.active) this.zoneDriftAccum += rate;
+          const prevCombo = this.combo;
           this.combo = Math.min(5, 1 + Math.floor(this.activeDriftPoints / 420));
+          if (this.combo > prevCombo) {
+            this.audio.playComboUp(this.combo);
+          }
           this.nitro = Math.min(100, this.nitro + absDrift * 14 * nitroGainMult * dt);
         } else if (this.activeDriftPoints > 0) {
           this.driftGraceTimer -= dt;
@@ -1937,7 +1951,10 @@ export class DriftGameEngine {
       isDrifting ? THREE.MathUtils.clamp(absDrift / 0.52, 0, 1) : 0,
       this.isBoosting,
       this.status === 'playing',
-      this.currentZone === 'tunnel'
+      this.currentZone === 'tunnel',
+      Math.abs(this.speedMs),
+      throttle ? 1 : 0,
+      this.currentWeather === 'midnight_rain' && this.currentZone !== 'tunnel'
     );
   }
 

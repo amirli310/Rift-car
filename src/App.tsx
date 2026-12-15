@@ -31,6 +31,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { DriftGameEngine } from './game/engine';
+import { PWAInstallButton, OfflineIndicator } from './components/PWAInstallButton';
 import {
   AERO_KITS,
   AeroKitId,
@@ -949,6 +950,9 @@ export default function App() {
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#070a14] text-slate-100">
+      {/* Offline Status Banner */}
+      <OfflineIndicator />
+
       {/* Dedicated WebGL Mount Container */}
       <div ref={canvasMountRef} className="absolute inset-0 w-full h-full" />
 
@@ -1096,6 +1100,7 @@ export default function App() {
           </div>
 
           <div className="pointer-events-auto relative flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <PWAInstallButton />
             {hud.status === 'playing' && (
               <button
                 onClick={() => engineRef.current?.togglePause()}
@@ -1558,6 +1563,14 @@ export default function App() {
                       className="w-full accent-cyan-400 cursor-pointer"
                     />
                   </div>
+                </div>
+
+                {/* Install App / PWA */}
+                <div className="border-t border-white/10 pt-3 flex flex-col gap-1.5">
+                  <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                    Progressive Web App
+                  </span>
+                  <PWAInstallButton className="w-full justify-center" />
                 </div>
               </div>
             )}
