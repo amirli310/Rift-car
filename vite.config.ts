@@ -22,7 +22,6 @@ export default defineConfig(() => {
           theme_color: '#090e1d',
           background_color: '#090e1d',
           display: 'standalone',
-          orientation: 'landscape-primary',
           start_url: '/',
           scope: '/',
           categories: ['games', 'arcade', 'racing'],
